@@ -101,7 +101,7 @@ fn main() {
         println!("cargo:rustc-cfg=nsh_has_glass_tint");
     }
     if Style::default()
-        .set("glassInteractive", StyleValue::Null)
+        .set("glassEffect", StyleValue::Str("regular interactive"))
         .is_ok()
     {
         println!("cargo:rustc-cfg=nsh_has_glass_interactive");
