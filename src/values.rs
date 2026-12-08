@@ -658,6 +658,8 @@ impl Mounted {
         if let Some(tint) = s.glass_tint_color {
             out.put("glassTintColor", color(tint));
         }
+        #[cfg(nsh_has_glass_interactive)]
+        out.put("glassInteractive", s.glass_interactive.to_string());
         out.put(
             "maskImage",
             or_none(list(effects.mask_images.iter().map(gradient))),
@@ -1689,4 +1691,19 @@ fn glass_tint_values_preserve_alpha_and_clear() {
     assert_eq!(view.styles(None)["glassTintColor"], "#00ff0040");
     view.style.as_mut().unwrap().glass_tint_color = None;
     assert!(!view.styles(None).contains_key("glassTintColor"));
+}
+
+#[cfg(nsh_has_glass_interactive)]
+#[test]
+fn glass_interactive_values_default_false_and_toggle() {
+    let mut view = Mounted::default();
+    assert_eq!(view.styles(None)["glassInteractive"], "false");
+    assert_eq!(view.blank().styles(None)["glassInteractive"], "false");
+    view.style = Some(Box::new(ViewStyle {
+        glass_interactive: true,
+        ..ViewStyle::default()
+    }));
+    assert_eq!(view.styles(None)["glassInteractive"], "true");
+    view.style.as_mut().unwrap().glass_interactive = false;
+    assert_eq!(view.styles(None)["glassInteractive"], "false");
 }

@@ -664,6 +664,13 @@ fn view(out: &mut Decls, style: &Style, default: &Style) {
         &d.glass_tint_color,
         |c| c.as_ref().map_or("none".into(), color),
     );
+    #[cfg(nsh_has_glass_interactive)]
+    out.diff(
+        "glassInteractive",
+        &v.glass_interactive,
+        &d.glass_interactive,
+        |v| v.to_string(),
+    );
     out.diff("elevation", &v.elevation, &d.elevation, |v| num(*v));
     out.diff(
         "objectPosition",
